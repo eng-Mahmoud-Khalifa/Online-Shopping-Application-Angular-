@@ -1,0 +1,13 @@
+<div class="container py-4 mt-5">
+   <h2>Welcome to Product List</h2>
+   @if (!isAuth) {
+      <p>You are not logged in.</p>
+   }
+   @else {
+    <div class="row g-4">
+        @for (product of productList |async ; track product.id)  {
+      <app-productcard [product]="product" class="col-lg-4 col-md-6"/>
+        }
+    </div>
+  }
+</div>

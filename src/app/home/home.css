@@ -1,0 +1,22 @@
+.hero-section {
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.65),
+      rgba(0, 0, 0, 0.65)
+    ),
+    url('https://images.unsplash.com/photo-1523275335684-37898b6baf30')
+      center/cover no-repeat;
+  min-height: 100vh;
+}
+
+.hero-section h1 {
+  letter-spacing: 1px;
+}
+
+.hero-section a {
+  transition: all 0.3s ease;
+}
+
+.hero-section a:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}

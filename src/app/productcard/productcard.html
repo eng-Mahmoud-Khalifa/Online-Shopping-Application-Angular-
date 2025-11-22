@@ -1,0 +1,38 @@
+<div class="">
+    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+        <div appShadow class="position-relative" (mouseenter)="onMouseEnter(product().id)"
+            (mouseleave)="onMouseLeave()">
+            <img class="" [src]="product().images[0]" [alt]="product().title"
+                style="height: 450px; object-fit: cover;" />
+
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-75 text-white
+              d-flex flex-column justify-content-center align-items-center"
+                [class.opacity-0]="hoveredIndex !== product().id" style="transition: opacity 0.3s;">
+                <p class="mb-1 fs-5">⭐ {{ product().rating }}</p>
+                <p class="small">({{ product().stock }} in stock)</p>
+            </div>
+
+            <span class="badge bg-primary position-absolute top-0 end-0 m-2 px-3 py-2 fs-6">
+                {{ product().price | currency:'USD':'symbol' }}
+            </span>
+        </div>
+
+        <div class="card-body text-center">
+            <a class="text-decoration-none" [routerLink]="['/proudctdtl',product().id]">
+                <h5 class="fw-bold">{{ product().title }}</h5>
+            </a>
+            <p class="text-muted small">{{ product().description |custompip: isShowMore ? product().description.length: 30}}
+                <a class="btn btn-outline-primary" (click)="isShowMore=!isShowMore">{{isShowMore? "Show Less":"Show More"}}</a>
+            </p>
+        </div>
+
+        <div class="card-footer bg-light border-0 d-flex justify-content-around py-3">
+            <button class="btn btn-sm btn-outline-primary" (click)="addToCart(product())">
+                <i class="bi bi-cart-plus"></i> Add To Cart
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="addToFavorite(product())">
+                <i class="bi bi-heart"></i> Favorite
+            </button>
+        </div>
+    </div>
+</div>

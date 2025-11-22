@@ -1,0 +1,87 @@
+<div class="container p-4 col-md-6 mt-5 shadow rounded">
+  <h3 class="text-center mb-4">Add New User</h3>
+
+  <form [formGroup] = "userForm" (ngSubmit)="onSave()">
+    <div class="mb-3">
+      <label>First Name</label>
+      <input type="text" class="form-control" formControlName="firstName" />
+      @if (userForm.get('firstName')?.touched && userForm.get('firstName')?.errors) {
+      <div class="text-danger" >
+        @if (userForm.get('firstName')?.errors?.['required']) {
+        <span >First name is required.</span>
+        }
+        @if (userForm.get('firstName')?.errors?.['minlength']) {
+        <span >Min 5 characters.</span>
+        }
+        @if (userForm.get('firstName')?.errors?.['maxlength']) {
+        <span >Max 10 characters.</span>
+        }
+
+      </div>
+    }
+    </div>
+      
+    <div class="mb-3">
+      <label>Last Name</label>
+      <input type="text" class="form-control" formControlName="lastName" />
+      @if (userForm.get('lastName')?.touched && userForm.get('lastName')?.errors) {
+      <div class="text-danger">
+        Last name is required.
+      </div>
+    }
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control" formControlName="email" />
+      @if (userForm.get('email')?.touched && userForm.get('email')?.errors) {
+
+      <div class="text-danger" >
+      @if (userForm.get('email')?.errors?.['required']) {
+        <span >Email is required.</span>
+      }
+      @if (userForm.get('email')?.errors?.['email']) {
+        <span >Invalid email format.</span>
+      }
+      </div>
+    }
+    </div>
+    <div class="mb-3">
+      <label>Image URL</label>
+      <input type="text" class="form-control" formControlName="imageUrl" />
+      @if (userForm.get('imageUrl')?.touched && userForm.get('imageUrl')?.errors) {
+      <div class="text-danger" >
+        Image URL is required.
+      </div>
+    }
+    </div>
+
+    <button class="btn btn-success w-100" [disabled]="userForm.invalid">Save</button>
+  </form>
+      @if (users.length > 0) {
+
+  <div class="mt-4" >
+    <h4>Saved Users</h4>
+    <table class="table table-bordered mt-2">
+      <thead>
+        <tr>
+          <th>First</th>
+          <th>Last</th>
+          <th>Email</th>
+          <th>Image</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track $index) {
+        <tr >
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td><img [src]="user.imageUrl" alt="User" width="50"></td>
+        </tr>
+    }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

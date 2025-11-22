@@ -1,0 +1,64 @@
+<div class="container py-4">
+  <h3 class="mb-4 mt-5 fw-bold text-danger">❤️ Favorite Products</h3>
+@if(favorites.length === 0){
+   <div class="alert alert-warning text-center">
+    No favorite products yet.
+  </div>
+
+}
+@else{
+  <div class="row gy-4">
+<div class="w-25 text-center bg-dark "> </div>
+    @for (item of favorites; track item.id) {
+      <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+          <div class="row g-0 align-items-center">
+            <div class="col-md-4">
+              <img
+                class=" h-100 "
+                [src]="item.images[0]"
+                [alt]="item.title"
+                style="max-height: 300px"
+              />
+            </div>
+            <div class="col-md-8">
+              <div class="card-body">
+                <h4 class="fw-bold text-primary mb-2">{{ item.title }}</h4>
+                <p class="text-muted mb-2">{{ item.description }}</p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Category:</strong> {{ item.category }}</p>
+                    <p class="mb-1"><strong>SKU:</strong> {{ item.sku }}</p>
+                    <p class="mb-1"><strong>Availability:</strong> {{ item.availabilityStatus }}</p>
+                  <p class="mb-1"><strong>Warranty:</strong> {{ item.warrantyInformation }}</p>
+                   <p class="mb-1"><strong>Shipping:</strong> {{ item.shippingInformation }}</p>
+                  <p class="mb-1"><strong>Return Policy:</strong> {{ item.returnPolicy }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Price:</strong> {{ item.price | currency:'USD':'symbol'}}</p>
+                    <p class="mb-1"><strong>Discount:</strong> {{ item.discountPercentage }}%</p>
+                    <p class="mb-1"><strong>Rating:</strong> ⭐ {{ item.rating }}</p>
+                    <p class="mb-1"><strong>Stock:</strong> {{ item.stock }}</p>
+                    <div class="mt-1">
+                  <p class="mb-1"><strong>Dimensions:</strong></p>
+                  <small class="text-muted">
+                    Width: {{ item.dimensions.width }} |
+                    Height: {{ item.dimensions.height }} |
+                    Depth: {{ item.dimensions.depth }}
+                  </small>
+                </div>
+                  </div>
+              <button class="btn btn-sm btn-danger px-1 w-50 w-75 ms-4 mt-1" (click)="remove(item.id)">Remove From Favorite</button>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    }
+  </div>
+}
+</div>
